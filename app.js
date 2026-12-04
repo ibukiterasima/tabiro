@@ -1,4 +1,3 @@
- 1 file changed, 3 insertions(+), 3 deletions(-)
 (() => {
   const cfg = window.TABIRO_CONFIG || {};
   const sb = window.supabase?.createClient && cfg.supabaseUrl && cfg.supabaseAnonKey ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
@@ -44,4 +43,3 @@
   async function route(){const part=location.pathname.slice(basePath.length).split('/').filter(Boolean)[0];if(part&&/^\d{8,12}$/.test(part)){state.code=part;setBoardHeader(part);await loadBoard()}else{state.code=null;home()}}
   window.addEventListener('popstate',route);route();
 })();
-
